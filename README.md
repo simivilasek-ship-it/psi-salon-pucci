@@ -46,7 +46,7 @@ Všechno, co má přijít od majitelky, je v `lib/salon.ts`. Prázdné pole na w
 | Pole | Co se stane po vyplnění |
 | --- | --- |
 | `customDomain` | Web bez `/psi-salon-pucci`, správné kanonické URL, sitemap a soubor `CNAME`. |
-| `priceList` | Tabulka ceníku a nabídky ve strukturovaných datech. Dokud je prázdné, u služeb zůstane „cena dle plemene“. |
+| `priceSections` / `priceIntro` / `priceNotes` | Ceník ze sekcí (plemena, trimování, dentál, úkony, kočky). Prázdné sekce = u služeb zůstane „cena dle plemene“. |
 | `googleReviewsUrl` | Odkaz „Recenze na Googlu“. Hvězdičky se nevykreslují. |
 | `instagramUrl` | Odkaz na Instagram v kontaktu a v patičce. |
 | `whatsappNumber` | Odkaz na WhatsApp (`wa.me`) v kontaktu a v patičce. |

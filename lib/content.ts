@@ -1,6 +1,6 @@
 /** Ověřené texty webu. Kontakt a volitelná pole od Kláry jsou v lib/salon.ts. */
 
-import { salon } from "@/lib/salon";
+import { hasPriceList, salon } from "@/lib/salon";
 
 export const PHONE_TEL = salon.phoneTel;
 export const PHONE_DISPLAY = salon.phoneDisplay;
@@ -34,8 +34,7 @@ export const depositRules = [
 ] as const;
 
 export const nav = [
-  { href: "/#sluzby", label: "Služby" },
-  ...(salon.priceList.length > 0 ? [{ href: "/#cenik", label: "Ceník" }] : []),
+  { href: hasPriceList() ? "/#cenik" : "/#sluzby", label: hasPriceList() ? "Ceník" : "Služby" },
   { href: "/#galerie", label: "Galerie" },
   { href: "/#faq", label: "FAQ" },
   { href: "/#o-mne", label: "O mně" },

@@ -21,7 +21,7 @@ import {
 import { faq } from "@/lib/faq";
 import imageManifest from "@/lib/image-manifest.json";
 import { withBase } from "@/lib/paths";
-import { isFilled, openingHoursText, salon, socialLinks } from "@/lib/salon";
+import { hasPriceList, isFilled, openingHoursText, salon, socialLinks } from "@/lib/salon";
 
 const mapQuery = encodeURIComponent(`${STREET}, ${salon.postcode} ${CITY}`);
 const MAP_URL = `https://mapy.cz/zakladni?q=${mapQuery}`;
@@ -141,65 +141,129 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="section" id="sluzby" aria-labelledby="sluzby-heading">
-        <div className="wrap">
-          <SectionHead id="sluzby-heading" kicker="Nabídka" title="Služby" center>
-            <p>{servicesIntro}</p>
-          </SectionHead>
-          {salon.priceList.length === 0 ? <p className="services-rate">Cena dle plemene.</p> : null}
-          <ul className="service-grid">
-            {services.map((item) => {
-              const price = listedPrice(item.title);
-              const wide = "wide" in item && item.wide;
-              return (
-                <li key={item.title} className={wide ? "is-wide" : undefined}>
-                  <article className="service-card">
-                    <div className="service-card-top">
-                      <div className="service-card-title">
-                        <h3>{item.title}</h3>
-                        {price ? <p className="service-price">{price}</p> : null}
-                      </div>
-                      <p className="service-card-desc">{item.text}</p>
-                    </div>
-                    {"note" in item && item.note ? (
-                      <div className="service-card-foot">
-                        <details className="service-more">
-                          <summary>
-                            Více informací
-                            <span aria-hidden="true">↓</span>
-                          </summary>
-                          <p className="note">{item.note}</p>
-                        </details>
-                      </div>
-                    ) : null}
-                  </article>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="services-cta">
-            <a className="btn btn-solid" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-              Rezervovat termín
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {salon.priceList.length > 0 ? (
+      {hasPriceList() ? (
         <section className="section" id="cenik" aria-labelledby="cenik-heading">
+          <span id="sluzby" hidden />
           <div className="wrap">
-            <SectionHead id="cenik-heading" kicker="Služby" title="Ceník" center />
-            <dl className="price-list">
-              {salon.priceList.map((row) => (
-                <div key={row.service}>
-                  <dt>{row.service}</dt>
-                  <dd>{row.price}</dd>
+            <SectionHead id="cenik-heading" kicker="Nabídka" title="Ceník" center>
+              {salon.priceIntro.filter(isFilled).length > 0 ? (
+                <div className="price-intro">
+                  <p>{salon.priceIntro.filter(isFilled)[0]}</p>
+                  {salon.priceIntro.filter(isFilled).length > 1 ? (
+                    <details className="price-intro-more">
+                      <summary>Podmínky a průběh</summary>
+                      {salon.priceIntro
+                        .filter(isFilled)
+                        .slice(1)
+                        .map((paragraph) => (
+                          <p key={paragraph}>{paragraph}</p>
+                        ))}
+                    </details>
+                  ) : null}
                 </div>
-              ))}
-            </dl>
+              ) : (
+                <p>{servicesIntro}</p>
+              )}
+            </SectionHead>
+            <div className="price-wrap">
+              <div className="price-list-stack">
+                {salon.priceSections.map((section) => {
+                  if (section.items.length === 0) return null;
+                  const detail = serviceDetailFor(section.title);
+                  const hint = sectionPriceHint(section);
+                  return (
+                    <details key={section.title} className="price-item">
+                      <summary>
+                        <span className="price-item-title">{section.title}</span>
+                        {hint ? <span className="price-item-hint">{hint}</span> : null}
+                        <span className="price-item-icon" aria-hidden="true" />
+                      </summary>
+                      <div className="price-item-body">
+                        <div className="price-item-inner">
+                          {section.note && isFilled(section.note) ? (
+                            <p className="price-section-note">{section.note}</p>
+                          ) : null}
+                          <dl className="price-list">
+                            {section.items.map((row) => (
+                              <div key={row.service} className="price-row">
+                                <dt>{row.service}</dt>
+                                <dd>{row.price}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                          {detail ? (
+                            <div className="price-item-detail">
+                              <p>{detail.text}</p>
+                              {"note" in detail && detail.note ? <p>{detail.note}</p> : null}
+                            </div>
+                          ) : null}
+                        </div>
+                      </div>
+                    </details>
+                  );
+                })}
+              </div>
+              {salon.priceNotes.filter(isFilled).length > 0 ? (
+                <aside className="price-notes" aria-label="Poznámka k ceníku">
+                  {salon.priceNotes.filter(isFilled).map((note) => (
+                    <p key={note}>
+                      <span className="price-notes-label">Poznámka</span>
+                      {note}
+                    </p>
+                  ))}
+                </aside>
+              ) : null}
+            </div>
+            <div className="services-cta">
+              <a className="btn btn-solid" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                Rezervovat termín
+              </a>
+            </div>
           </div>
         </section>
-      ) : null}
+      ) : (
+        <section className="section" id="sluzby" aria-labelledby="sluzby-heading">
+          <div className="wrap">
+            <SectionHead id="sluzby-heading" kicker="Nabídka" title="Služby" center>
+              <p>{servicesIntro}</p>
+            </SectionHead>
+            <p className="services-rate">Cena dle plemene.</p>
+            <ul className="service-grid">
+              {services.map((item) => {
+                const wide = "wide" in item && item.wide;
+                return (
+                  <li key={item.title} className={wide ? "is-wide" : undefined}>
+                    <article className="service-card">
+                      <div className="service-card-top">
+                        <div className="service-card-title">
+                          <h3>{item.title}</h3>
+                        </div>
+                        <p className="service-card-desc">{item.text}</p>
+                      </div>
+                      {"note" in item && item.note ? (
+                        <div className="service-card-foot">
+                          <details className="service-more">
+                            <summary>
+                              Více informací
+                              <span aria-hidden="true">↓</span>
+                            </summary>
+                            <p className="note">{item.note}</p>
+                          </details>
+                        </div>
+                      ) : null}
+                    </article>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="services-cta">
+              <a className="btn btn-solid" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                Rezervovat termín
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
 
       <SectionDivider from="bg" to="alt" />
 
@@ -598,9 +662,24 @@ export function HomePage() {
   );
 }
 
-function listedPrice(service: string): string | undefined {
-  const row = salon.priceList.find((item) => item.service === service);
-  return row && isFilled(row.price) ? row.price : undefined;
+function serviceDetailFor(sectionTitle: string) {
+  return services.find(
+    (item) => item.title === sectionTitle || item.title.startsWith(sectionTitle),
+  );
+}
+
+function sectionPriceHint(section: (typeof salon.priceSections)[number]): string | undefined {
+  if (section.items.length === 1) {
+    return isFilled(section.items[0].price) ? section.items[0].price.trim() : undefined;
+  }
+  const lows = section.items
+    .map((item) => {
+      const match = item.price.match(/(\d[\d\s]*)/);
+      return match ? Number(match[1].replace(/\s/g, "")) : NaN;
+    })
+    .filter((value) => Number.isFinite(value) && value > 0);
+  if (lows.length === 0) return undefined;
+  return `od ${Math.min(...lows)}\u00A0Kč`;
 }
 
 function SectionHead({

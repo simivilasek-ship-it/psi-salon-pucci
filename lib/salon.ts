@@ -10,6 +10,13 @@ export type PriceItem = {
   price: string;
 };
 
+export type PriceSection = {
+  title: string;
+  /** Poznámka pod nadpisem sekce (z letáku). */
+  note?: string;
+  items: PriceItem[];
+};
+
 export type BeforeAfterPair = {
   /** Cesta od kořene public/, např. "/images/pred-1.webp". */
   before: string;
@@ -51,9 +58,88 @@ export const salon = {
   customDomain: "psisalonpucci.cz",
 
   /**
-   * Položky ceníku. Prázdné = žádná tabulka, u služeb zůstane „cena dle plemene“.
+   * Úvod ceníku z letáku Kláry (listopad 2026). Prázdné = bez úvodu.
    */
-  priceList: [] as PriceItem[],
+  priceIntro: [
+    "Cena zahrnuje kompletní péči: koupání, fénování, česání, stříhání (trimování), produkty, stříhání drápků a čištění uší/análních žláz.",
+    "Ceny jsou orientační a závisí na aktuálním stavu srsti a náročnosti úpravy.",
+    "Úprava psa probíhá bez přítomnosti majitele pro lepší průběh celého procesu a kontaktu mezi psem a střihačkou.",
+  ] as string[],
+
+  /**
+   * Sekce ceníku z letáků Kláry (listopad 2026). Prázdné = žádná tabulka, u služeb zůstane „cena dle plemene“.
+   */
+  priceSections: [
+    {
+      title: "Cena dle plemene",
+      items: [
+        { service: "Čivava", price: "600–750 Kč" },
+        { service: "Jorkšírský teriér, Biewer teriér", price: "800–1100 Kč" },
+        { service: "Maltézský psík / Boloňský psík / Havanský psík", price: "800–1100 Kč" },
+        { service: "Shih-tzu / Lhasa Apso", price: "850–1200 Kč" },
+        { service: "Bichon frisé", price: "850–1300 Kč" },
+        { service: "Pomeranian", price: "750–1200 Kč" },
+        { service: "Pudl toy, trpasličí", price: "1000–1500 Kč" },
+        { service: "Pudl střední", price: "1200–2000 Kč" },
+        { service: "Pudl královský", price: "1500–2500 Kč" },
+        { service: "Kavalír", price: "750–1100 Kč" },
+        { service: "Maltipoo / Cavapoo / Cockapoo", price: "850–1300 Kč" },
+        { service: "Labradoodle / Goldendoodle", price: "1300–1800 Kč" },
+        { service: "Labrador / krátkosrstá velká plemena", price: "1100–1700 Kč" },
+        { service: "Krátkosrstá malá a střední plemena", price: "700–1300 Kč" },
+        {
+          service: "Border kolie / Australský ovčák / Zlatý retrívr / Německý ovčák",
+          price: "1200–2000 Kč",
+        },
+        {
+          service: "Samojed / Bernský salašnický pes / Novofundlandský pes / Bernardýn",
+          price: "1700–3000 Kč",
+        },
+      ],
+    },
+    {
+      title: "Trimování",
+      note: "Pes nesmí být minimálně 4 týdny před trimováním vykoupaný.",
+      items: [{ service: "Hodinová sazba", price: "500 Kč" }],
+    },
+    {
+      title: "Dentální hygiena",
+      note: "Dentální hygiena nenahrazuje veterinární ošetření, je to pouze kosmetický efekt. Pokud pes chodí pravidelně po cca 4 měsících, je cena nižší.",
+      items: [
+        {
+          service: "Cena dle stavu zubů, plaku a zubního kamene",
+          price: "500–1500 Kč",
+        },
+      ],
+    },
+    {
+      title: "Samostatné úkony",
+      items: [
+        { service: "Koupání + fénování (bez česání)", price: "300–1200 Kč" },
+        { service: "Stříhání drápků", price: "100 Kč" },
+        { service: "Čištění análních žláz", price: "100 Kč" },
+        { service: "Čištění / depilace uší", price: "50 Kč" },
+      ],
+    },
+    {
+      title: "Kočky",
+      items: [
+        { service: "Vyčesání srsti", price: "500–900 Kč" },
+        { service: "Oholení zadredované srsti", price: "500–1000 Kč" },
+        {
+          service: "Kompletní úprava i s koupáním (pouze pro kočky, které jsou zvyklé na koupání)",
+          price: "800–1500 Kč",
+        },
+      ],
+    },
+  ] as PriceSection[],
+
+  /**
+   * Poznámky pod ceníkem z letáku. Prázdné = bez patičky.
+   */
+  priceNotes: [
+    "Příplatek za zadredovaného nebo zablešeného psa: + 50–100 % z celkové ceny.",
+  ] as string[],
 
   /**
    * Odkaz na profil recenzí na Google (celé https URL).
@@ -123,6 +209,35 @@ export const salon = {
 
 export function isFilled(value: string): boolean {
   return value.trim().length > 0;
+}
+
+/** Ploché položky ceníku pro JSON-LD a dohledání ceny u služby. */
+export function priceItems(): PriceItem[] {
+  return salon.priceSections.flatMap((section) => section.items);
+}
+
+export function hasPriceList(): boolean {
+  return priceItems().length > 0;
+}
+
+/** Cena u karty služby — shoda názvu položky nebo sekce. */
+export function listedPriceFor(service: string): string | undefined {
+  for (const section of salon.priceSections) {
+    const row = section.items.find((item) => item.service === service);
+    if (row && isFilled(row.price)) {
+      return row.price.trim();
+    }
+    if (
+      section.title === service ||
+      service.startsWith(section.title) ||
+      section.title.startsWith(service)
+    ) {
+      if (section.items.length === 1 && isFilled(section.items[0].price)) {
+        return section.items[0].price.trim();
+      }
+    }
+  }
+  return undefined;
 }
 
 export function addressLine(): string {

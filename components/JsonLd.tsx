@@ -1,6 +1,6 @@
 import { CITY, EMAIL, ICO, PHONE_TEL, POSTCODE, STREET } from "@/lib/content";
 import { buildFaqPageJsonLd } from "@/lib/faq";
-import { isFilled, salon, socialLinks } from "@/lib/salon";
+import { hasPriceList, isFilled, priceItems, salon, socialLinks } from "@/lib/salon";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_OG_IMAGE, SITE_URL } from "@/lib/site";
 
 function jsonLdScript(data: unknown) {
@@ -75,11 +75,11 @@ export function JsonLd() {
     paymentAccepted: "Hotovost, QR kód",
   };
 
-  if (salon.priceList.length > 0) {
+  if (hasPriceList()) {
     business.hasOfferCatalog = {
       "@type": "OfferCatalog",
       name: "Ceník",
-      itemListElement: salon.priceList.map(offerFromPrice),
+      itemListElement: priceItems().map(offerFromPrice),
     };
   }
 
