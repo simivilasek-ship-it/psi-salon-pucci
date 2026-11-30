@@ -41,6 +41,9 @@ const jobs = [
   { name: "cert5", file: "cert5.jpg", widths: [280, 480], quality: 68 },
   { name: "cert6", file: "cert6.jpg", widths: [280, 480], quality: 68 },
   { name: "cert7", file: "cert7.jpg", widths: [280, 480], quality: 68 },
+  { name: "cert8", file: "cert8.jpg", widths: [280, 480], quality: 68 },
+  { name: "cert9", file: "cert9.jpg", widths: [280, 480], quality: 68 },
+  { name: "cert10", file: "cert10.jpg", widths: [280, 480], quality: 68 },
   // g02, g03, g11 are intentionally skipped (duplicates / AI image / same as hero).
   ...Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0"))
     .filter((n) => !["02", "03", "11"].includes(n))
@@ -91,7 +94,7 @@ for (const job of jobs) {
   console.log(job.name, variants.map((v) => `${v.width}x${v.height}`).join(", "));
 }
 
-for (const cert of ["cert1", "cert2", "cert3", "cert4", "cert5", "cert6", "cert7"]) {
+for (const cert of ["cert1", "cert2", "cert3", "cert4", "cert5", "cert6", "cert7", "cert8", "cert9", "cert10"]) {
   const info = await sharp(path.join(srcDir, `${cert}.jpg`))
     .rotate()
     .resize({ width: 1400, withoutEnlargement: true })

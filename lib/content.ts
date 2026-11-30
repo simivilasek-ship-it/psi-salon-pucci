@@ -79,6 +79,18 @@ export const certificates = [
     name: "cert7" as const,
     alt: "Osvědčení o získání profesní kvalifikace Střihač / střihačka psů, Klára Zelinka, DiS",
   },
+  {
+    name: "cert8" as const,
+    alt: "Osvědčení o absolvování odborného semináře První pomoc, Klára Zelinka, 29. 11. 2025",
+  },
+  {
+    name: "cert9" as const,
+    alt: "Certifikát Farmina: Specialista na péči o domácí mazlíčky, Klára Zelinka, 21. 7. 2026",
+  },
+  {
+    name: "cert10" as const,
+    alt: "Certifikát o absolvování odborného školení produktu SkinPET, Klára Zelinka, 14. 6. 2026",
+  },
 ] as const;
 
 export const servicesIntro =

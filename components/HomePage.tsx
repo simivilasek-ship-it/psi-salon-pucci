@@ -640,6 +640,23 @@ export function HomePage() {
                 </figcaption>
               </figure>
             ) : null}
+            {isFilled(salon.farminaUrl) && isFilled(salon.farminaFlyerSrc) ? (
+              <figure className="channel-qr farmina-qr">
+                <a href={salon.farminaUrl.trim()} target="_blank" rel="noopener noreferrer">
+                  <img
+                    src={withBase(salon.farminaFlyerSrc.trim())}
+                    alt="Farmina N&D — načti kód, získej slevu a nakup výhodněji. Psí salon Pucci"
+                    width={768}
+                    height={1024}
+                  />
+                </a>
+                <figcaption>
+                  <a href={salon.farminaUrl.trim()} target="_blank" rel="noopener noreferrer">
+                    Farmina N&amp;D — načti kód, získej slevu a&nbsp;nakup výhodněji
+                  </a>
+                </figcaption>
+              </figure>
+            ) : null}
           </div>
           <div className="mapbox">
             <iframe

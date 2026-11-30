@@ -189,6 +189,15 @@ export const salon = {
   whatsappChannelUrl: "https://whatsapp.com/channel/0029VbCHGHMLSmbYkZR0zG04",
 
   /**
+   * Farmina sleva — odkaz z QR na letáku (listopad 2026).
+   * Prázdné = Farmina blok se neukáže.
+   */
+  farminaUrl: "https://www.farmina.com/cz/985153861QLNFQEJA/recommendation-self.html",
+
+  /** Cesta k letáku s QR v public/. */
+  farminaFlyerSrc: "/farmina-sleva.jpg",
+
+  /**
    * Messenger. Share odkaz nepřesměruje na facebook.com/uživatelské-jméno,
    * jen na číselné ID stránky, proto tu není m.me. Odkaz vede na stejnou stránku.
    */

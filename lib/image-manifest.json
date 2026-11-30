@@ -321,5 +321,47 @@
         "height": 1024
       }
     ]
+  },
+  "cert8": {
+    "variants": [
+      {
+        "src": "/images/cert8-280.webp",
+        "width": 280,
+        "height": 445
+      },
+      {
+        "src": "/images/cert8-480.webp",
+        "width": 480,
+        "height": 762
+      }
+    ]
+  },
+  "cert9": {
+    "variants": [
+      {
+        "src": "/images/cert9-280.webp",
+        "width": 280,
+        "height": 209
+      },
+      {
+        "src": "/images/cert9-480.webp",
+        "width": 480,
+        "height": 358
+      }
+    ]
+  },
+  "cert10": {
+    "variants": [
+      {
+        "src": "/images/cert10-280.webp",
+        "width": 280,
+        "height": 373
+      },
+      {
+        "src": "/images/cert10-480.webp",
+        "width": 480,
+        "height": 640
+      }
+    ]
   }
 }
