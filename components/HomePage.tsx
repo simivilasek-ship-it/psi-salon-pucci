@@ -100,7 +100,7 @@ export function HomePage() {
           <Photo
             name="hero"
             alt="Australský ovčák po úpravě v Psím salonu Pucci"
-            sizes="(min-width: 1024px) 55vw, 100vw"
+            sizes="(min-width: 1921px) 64vw, (min-width: 1024px) 55vw, 100vw"
             className="hero-photo"
             priority
           />

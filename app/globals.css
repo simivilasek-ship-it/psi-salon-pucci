@@ -2247,7 +2247,8 @@ body:has(.menu-check:checked) .fab {
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    min-height: 920px;
+    min-height: 100vh;
+    min-height: 100svh;
     padding-top: 96px;
     padding-bottom: 0;
     overflow: hidden;
@@ -2392,6 +2393,63 @@ body:has(.menu-check:checked) .fab {
     background: transparent;
     border: 1.5px solid #171717;
     color: #171717;
+  }
+}
+
+/* Ultra-wide / 32" desktops: keep the split hero balanced instead of
+   parking the copy in a 1200px column with a huge cream gutter. */
+@media (min-width: 1921px) {
+  .bar-inner {
+    width: 100%;
+    max-width: none;
+    padding-left: clamp(72px, 7vw, 188px);
+    /* Keep the call button over the light photo area, left of the dog. */
+    padding-right: max(24px, calc((100% - 1200px) / 2 + 24px));
+  }
+
+  .bar.is-scrolled .bar-inner {
+    width: min(1200px, 100%);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 9px 24px;
+  }
+
+  .hero-media {
+    width: 64%;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.5) 14%,
+      #000 34%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.5) 14%,
+      #000 34%
+    );
+  }
+
+  .hero-media img,
+  .hero-photo {
+    object-position: 62% 24%;
+  }
+
+  .hero-shell {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-left: clamp(72px, 7vw, 188px);
+    padding-right: 32px;
+  }
+
+  .hero-copy {
+    width: min(580px, 36vw);
+    max-width: 580px;
+  }
+
+  .hero-sub {
+    max-width: 34em;
   }
 }
 
